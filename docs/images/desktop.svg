@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 570" width="1120" height="570" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#463528">
+<rect width="1120" height="570" rx="25" fill="#fff7e9"/>
+<text x="48" y="53" font-size="29" font-weight="bold">HoneyBear <tspan fill="#a76429">AI</tspan></text><circle cx="923" cy="43" r="6" fill="#56876c"/><text x="940" y="50" font-size="18">已连接 · 语音就绪</text>
+<rect x="38" y="80" width="1044" height="454" rx="30" fill="white"/>
+<path d="M68 80H510V534H68Q38 534 38 504V110Q38 80 68 80" fill="#ffe5a7"/>
+<svg x="127" y="96" width="294" height="294" viewBox="0 0 340 340" aria-hidden="true">
+<defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#e69c4c"/><stop offset="1" stop-color="#b96b35"/></linearGradient></defs>
+<ellipse cx="170" cy="309" rx="110" ry="13" fill="#b9612833"/>
+<g stroke="#784323" stroke-width="5" fill="url(#fur)"><rect x="95" y="183" width="150" height="124" rx="56"/>
+<ellipse cx="102" cy="281" rx="37" ry="32"/><ellipse cx="238" cy="281" rx="37" ry="32"/></g>
+<path fill="#fff1cc" d="M170 285C106 247 162 231 170 252C180 231 232 247 170 285"/>
+<g id="head">
+<g fill="url(#fur)" stroke="#754223" stroke-width="6"><circle cx="73" cy="75" r="44"/><circle cx="267" cy="75" r="44"/></g>
+<g fill="#87452e"><circle cx="73" cy="75" r="26"/><circle cx="267" cy="75" r="26"/></g>
+<rect x="37" y="45" width="266" height="195" rx="90" fill="url(#fur)" stroke="#754223" stroke-width="6"/>
+<rect x="53" y="68" width="234" height="156" rx="73" fill="#ffe6b4"/>
+<g fill="#faab8c" class="blush"><ellipse cx="91" cy="179" rx="17" ry="9"/><ellipse cx="249" cy="179" rx="17" ry="9"/></g>
+<g id="eyes" fill="#42261b"><ellipse cx="115" cy="153" rx="14" ry="21"/><ellipse cx="225" cy="153" rx="14" ry="21"/><g fill="#fff"><circle cx="111" cy="145" r="5"/><circle cx="221" cy="145" r="5"/></g></g>
+<ellipse cx="170" cy="179" rx="36" ry="28" fill="#fff4d9"/><ellipse cx="170" cy="166" rx="12" ry="8" fill="#5c3422"/>
+<ellipse id="mouth" cx="170" cy="192" rx="10" ry="4" fill="#753a26"/>
+</g>
+<path d="M296 14v28m-14-14h28M29 195v18m-9-9h18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<text x="274" y="423" font-size="20" text-anchor="middle">摸摸我的脸吧</text>
+<rect x="86" y="453" width="86" height="40" rx="20" fill="#fffaf0"/><text x="129" y="480" text-anchor="middle" font-size="18">摸摸</text><rect x="182" y="453" width="86" height="40" rx="20" fill="#fffaf0"/><text x="225" y="480" text-anchor="middle" font-size="18">拿起</text><rect x="278" y="453" width="86" height="40" rx="20" fill="#fffaf0"/><text x="321" y="480" text-anchor="middle" font-size="18">摇晃</text><rect x="374" y="453" width="86" height="40" rx="20" fill="#fffaf0"/><text x="417" y="480" text-anchor="middle" font-size="18">睡觉</text>
+<text x="550" y="142" font-size="28" font-weight="bold">和奶糖熊聊聊</text><text x="977" y="141" font-size="17">新对话</text>
+<rect x="550" y="177" width="396" height="56" rx="17" fill="#f7f4ee"/><text x="568" y="212" font-size="19">你好呀，我是奶糖熊。今天想聊点什么？</text>
+<rect x="804" y="253" width="238" height="55" rx="17" fill="#ffe4a2"/><text x="824" y="287" font-size="19">记住我喜欢恐龙故事。</text>
+<rect x="550" y="362" width="492" height="60" rx="18" stroke="#e2d4bc" fill="white"/><text x="568" y="399" fill="#8e7a65" font-size="19">给奶糖熊发消息…</text>
+<rect x="951" y="369" width="83" height="46" rx="13" fill="#513528"/><text x="993" y="398" font-size="18" text-anchor="middle" fill="white">发送</text>
+<rect x="550" y="438" width="492" height="58" rx="16" fill="#ffc354"/><text x="796" y="475" font-weight="bold" text-anchor="middle" font-size="22">点击说话</text>
+</svg>

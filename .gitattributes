@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.patch text eol=lf whitespace=-blank-at-eol
+*.stl binary
+*.png binary
+*.ogg binary
+*.step -text -whitespace

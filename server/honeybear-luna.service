@@ -1,0 +1,20 @@
+[Unit]
+Description=HoneyBear GPT-6 Luna
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/honeybear
+EnvironmentFile=%h/.config/honeybear/runtime.env
+EnvironmentFile=-%h/.config/honeybear/luna.env
+ExecStart=/usr/bin/python3 -B %h/honeybear/luna_service.py
+UMask=0077
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=5
+MemoryMax=600M
+TasksMax=160
+TimeoutStopSec=8
+
+[Install]
+WantedBy=default.target

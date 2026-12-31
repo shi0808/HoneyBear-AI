@@ -1,0 +1,41 @@
+name: honeybear
+services:
+  voice:
+    image: ${XIAOZHI_IMAGE:-ghcr.io/xinnan-tech/xiaozhi-esp32-server@sha256:dffc9f55038c9d336677f38bc8877547e16d141fc1730173eddc3824d78bd803}
+    user: "${BEAR_UID:?Run setup.sh}:${BEAR_GID:?Run setup.sh}"
+    tmpfs:
+      - /opt/xiaozhi-esp32-server/tmp:size=96m,mode=1777
+      - /opt/xiaozhi-esp32-server/config/assets/wakeup_words:size=8m,mode=1777
+    restart: unless-stopped
+    network_mode: host
+    init: true
+    mem_limit: 1600m
+    cpus: 1.6
+    pids_limit: 192
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TZ: Asia/Shanghai
+      HOME: /tmp
+      OMP_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+      OPENBLAS_NUM_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: "1"
+    working_dir: /opt/xiaozhi-esp32-server
+    command: ["python", "bear.py"]
+    volumes:
+      - ./data:/opt/xiaozhi-esp32-server/data
+      - ./models/sherpa:/opt/xiaozhi-esp32-server/models/sherpa:ro
+      - ./bear.py:/opt/xiaozhi-esp32-server/bear.py:ro
+      - ./memory.py:/opt/xiaozhi-esp32-server/bear_memory.py:ro
+      - ./run:/run/honeybear:ro
+      - ./honey_luna.py:/opt/xiaozhi-esp32-server/core/providers/llm/honey_luna/honey_luna.py:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket,pathlib; assert pathlib.Path('/run/honeybear/luna.sock').is_socket(); [socket.create_connection(('127.0.0.1',p),2).close() for p in (18000,18003)]"]
+      interval: 45s
+      start_period: 90s
+      timeout: 6s
+    logging:
+      options:
+        max-size: 5m
+        max-file: "2"

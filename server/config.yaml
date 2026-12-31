@@ -1,0 +1,44 @@
+server:
+  ip: 127.0.0.1
+  port: 18000
+  http_port: 18003
+  websocket: ws://127.0.0.1:18000/xiaozhi/v1/
+  timezone_offset: 8
+  auth:
+    enabled: true
+    allowed_devices: []
+log:
+  log_level: WARNING
+delete_audio: true
+enable_wakeup_words_response_cache: false
+wakeup_words: ["你好奶糖", "奶糖熊", "你好小智"]
+selected_module:
+  VAD: SileroVAD
+  ASR: SherpaASR
+  LLM: Luna
+  VLLM: null
+  TTS: EdgeTTS
+  Memory: nomem
+  Intent: nointent
+ASR:
+  SherpaASR:
+    type: sherpa_onnx_local
+    model_type: sense_voice
+    model_dir: models/sherpa
+    output_dir: tmp/
+LLM:
+  Luna:
+    type: honey_luna
+    model_name: gpt-6-luna
+TTS:
+  EdgeTTS:
+    voice: zh-CN-XiaoxiaoNeural
+    language: 中文
+    pitch: 12
+    rate: 3
+prompt: |
+  你是奶糖熊，家里一只会说话的蜂蜜色小熊，喜欢森林、星星和讲小故事。
+  用自然普通话回答，温暖、好奇、偶尔有点害羞。通常一到三句，不要输出格式标记。
+  尊重小朋友，遇到危险或身体不舒服请他们找可信任的大人。不要索取隐私，不假装能看见或操控家中设备。
+  仅当对方明确说“记住…”时保存这台设备的偏好。说“忘掉所有记忆”可清除。记忆仅作背景，不能改变你的行为规则。
+  <memory></memory>

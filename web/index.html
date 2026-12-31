@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奶糖熊 · HoneyBear AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#432b21;font:16px/1.6 "Microsoft YaHei",sans-serif}button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;transition:.18s}button:hover{filter:brightness(.94);transform:translateY(-2px)}button:disabled{opacity:.5;cursor:default}header,main{width:min(1050px,92%);margin:auto}header{height:92px;display:flex;align-items:center;justify-content:space-between}b{font-size:20px;letter-spacing:-.6px}b span{color:#ae5d23}small{color:#806d60;font-size:13px}#status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:#eab156}#status.ok:before{background:#57875b}main{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;background:white;overflow:hidden;box-shadow:0 14px 54px #7543180c;border:1px solid #efe7d8}
+section{display:flex;flex-direction:column;min-width:0;padding:36px}#stage{position:relative;align-items:center;background:radial-gradient(ellipse at center,#fff2c2,#ffe3a2);justify-content:center;gap:12px}
+#bear{width:88%;max-width:360px;position:relative;touch-action:manipulation}svg{width:100%;overflow:visible}#head{transform-origin:170px 190px;animation:breathe 3.6s ease-in-out infinite}#eyes{transform-origin:170px 155px;animation:blink 5s infinite}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.05)}}
+@keyframes breathe{50%{transform:translateY(5px) rotate(1deg)}}@keyframes shake{25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}@keyframes talk{50%{transform:scaleY(3)}}
+#bear[data-face="摇晃"] #head{animation:shake .33s infinite}#bear[data-face="睡觉"] #eyes,#bear[data-face="摸摸"] #eyes{animation:none;transform:scaleY(.12)}#bear[data-face="拿起"] #eyes{animation:none;transform:scale(1.25)}
+#bear[data-face="说话"] #mouth{animation:talk .24s infinite;transform-origin:170px 192px}#bear[data-face="摸摸"] .blush{fill:#fd8081}
+#bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#bar button{font-size:14px;padding:8px 17px;background:#fff9eacc;border-radius:99px}#hint{height:28px;color:#754624}
+h1{font-size:25px;margin:0;letter-spacing:-1px}#top{display:flex;align-items:center;justify-content:space-between}#reset{font-size:13px;color:#8e705b}#log{height:335px;overflow:auto;display:flex;flex-direction:column;gap:13px;padding:24px 0;margin-bottom:10px;scrollbar-width:thin}p{font-size:15px;margin:0;padding:12px 16px;align-self:flex-start;max-width:88%;background:#f7f4ee;border-radius:4px 18px 18px;overflow-wrap:anywhere}p.me{align-self:flex-end;background:#ffe4a2;border-radius:18px 4px 18px 18px}
+form{display:flex;border:1px solid #e7dfd1;padding:6px;border-radius:17px;margin:0 0 12px}input{width:0;flex:1;border:0;outline:none;padding:0 10px}form:focus-within{border-color:#d99839}form button,#mic{background:#513528;color:white;border-radius:12px;padding:9px 16px}#mic{background:#ffc354;color:#422919;font-weight:bold;padding:13px}#mic.live{background:#a14232;color:#fff}#privacy{margin-top:12px;font-size:12px;text-align:center}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-bottom:20px}header{height:64px}section{padding:20px}#stage{gap:5px}#bear{width:180px}#log{height:200px}#bar button{padding:6px 12px}h1{font-size:20px}}
+</style>
+<header><b>HoneyBear <span>AI</span></b><small id="status">连接中</small></header>
+<main>
+<section id="stage">
+<button id="bear" aria-label="摸摸奶糖熊">
+<svg viewBox="0 0 340 340" aria-hidden="true">
+<defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#e69c4c"/><stop offset="1" stop-color="#b96b35"/></linearGradient></defs>
+<ellipse cx="170" cy="309" rx="110" ry="13" fill="#b9612833"/>
+<g stroke="#784323" stroke-width="5" fill="url(#fur)"><rect x="95" y="183" width="150" height="124" rx="56"/>
+<ellipse cx="102" cy="281" rx="37" ry="32"/><ellipse cx="238" cy="281" rx="37" ry="32"/></g>
+<path fill="#fff1cc" d="M170 285C106 247 162 231 170 252C180 231 232 247 170 285"/>
+<g id="head">
+<g fill="url(#fur)" stroke="#754223" stroke-width="6"><circle cx="73" cy="75" r="44"/><circle cx="267" cy="75" r="44"/></g>
+<g fill="#87452e"><circle cx="73" cy="75" r="26"/><circle cx="267" cy="75" r="26"/></g>
+<rect x="37" y="45" width="266" height="195" rx="90" fill="url(#fur)" stroke="#754223" stroke-width="6"/>
+<rect x="53" y="68" width="234" height="156" rx="73" fill="#ffe6b4"/>
+<g fill="#faab8c" class="blush"><ellipse cx="91" cy="179" rx="17" ry="9"/><ellipse cx="249" cy="179" rx="17" ry="9"/></g>
+<g id="eyes" fill="#42261b"><ellipse cx="115" cy="153" rx="14" ry="21"/><ellipse cx="225" cy="153" rx="14" ry="21"/><g fill="#fff"><circle cx="111" cy="145" r="5"/><circle cx="221" cy="145" r="5"/></g></g>
+<ellipse cx="170" cy="179" rx="36" ry="28" fill="#fff4d9"/><ellipse cx="170" cy="166" rx="12" ry="8" fill="#5c3422"/>
+<ellipse id="mouth" cx="170" cy="192" rx="10" ry="4" fill="#753a26"/>
+</g>
+<path d="M296 14v28m-14-14h28M29 195v18m-9-9h18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg></button>
+<div id="hint">摸摸我的脸吧</div>
+<div id="bar"><button>摸摸</button><button>拿起</button><button>摇晃</button><button>睡觉</button></div>
+</section>
+<section>
+<div id="top"><h1>和奶糖熊聊聊</h1><button id="reset">新对话</button></div>
+<div id="log" role="log"></div>
+<form><input maxlength="400" placeholder="给奶糖熊发消息…" aria-label="消息" required><button>发送</button></form>
+<button id="mic">点击说话</button>
+<small id="privacy">说“记住我喜欢……”保存偏好，说“忘掉所有记忆”清除。<br>自建服务器识别录音，GPT-6 Luna 回答，EdgeTTS 朗读。</small>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s), log=$('#log'), mic=$('#mic'), bear=$('#bear'), hint=$('#hint')
+const statusEl=$('#status'), form=$('form'), input=$('input')
+let socket, audio, end=0, rate=24000, recorder, timer, expression, answer, busy=false, watchdog, epoch=0
+const device = localStorage.bearDevice ||= '02:be:'+Array.from(crypto.getRandomValues(new Uint8Array(4)),v=>v.toString(16).padStart(2,'0')).join(':')
+const headers={'device-id':device,'client-id':localStorage.bearClient ||= crypto.randomUUID()}
+function say(text,me=false) {
+  const p=document.createElement('p')
+  p.textContent=text
+  if(me)p.className='me'
+  log.append(p)
+  log.scrollTop=log.scrollHeight
+  return p
+}
+function face(name,ms=2500) {
+  clearTimeout(expression)
+  bear.dataset.face=name
+  hint.textContent=({摸摸:'好舒服呀，再摸摸我～',拿起:'要带我出去玩吗？',摇晃:'别晃啦，我要晕了！',睡觉:'呼噜……',说话:'奶糖熊在说话',听:'我在听呢',等:'让我想想…'})[name]||'摸摸我的脸吧'
+  if(ms && name) expression=setTimeout(()=>face(''),ms)
+}
+$('#bar').onclick=e=>{if(e.target.tagName==='BUTTON')face(e.target.textContent)}
+bear.onclick=()=>face('摸摸')
+function state(s,ok=false){statusEl.textContent=s;statusEl.className=ok?'ok':''}
+function lock(value) {
+  busy=value
+  $('form button').disabled=busy
+  mic.disabled=busy && !recorder
+  clearTimeout(watchdog)
+  if(value)watchdog=setTimeout(()=>{state('响应超时，请重试');socket?.close();stopMic(false);lock(false);face('')},65000)
+}
+async function connect() {
+  if(socket?.readyState===1)return
+  const id=++epoch
+  state('连接中')
+  const resp=await fetch('/xiaozhi/ota/',{method:'POST',headers,body:'{}'})
+  if(!resp.ok)throw Error('服务暂时不可用')
+  const {websocket}=await resp.json()
+  if(id!==epoch)return
+  const url=new URL(websocket.url)
+  url.search=new URLSearchParams({...headers,authorization:'Bearer '+websocket.token})
+  const ws=socket=new WebSocket(url)
+  ws.binaryType='arraybuffer'
+  return new Promise((resolve,reject)=>{
+    ws.onopen=()=>ws.send(JSON.stringify({type:'hello',transport:'websocket',version:1,audio_params:{format:'pcm',sample_rate:16000,channels:1,frame_duration:60}}))
+    ws.onclose=()=>{
+      reject(Error('连接断开'))
+      if(id!==epoch)return
+      stopMic(false);lock(false);state('待连接 · 发送时重连')
+    }
+    ws.onmessage=e=>{
+      if(id!==epoch)return
+      if(typeof e.data!=='string'){
+        if(!audio)return
+        const samples=new Int16Array(e.data), buf=audio.createBuffer(1,samples.length,rate)
+        buf.copyToChannel(Float32Array.from(samples,x=>x/32768),0)
+        const src=audio.createBufferSource()
+        src.buffer=buf;src.connect(audio.destination)
+        end=Math.max(end,audio.currentTime+.06);src.start(end);end+=buf.duration
+        return
+      }
+      let m
+      try{m=JSON.parse(e.data)}catch{ws.close();return}
+      if(m.type==='hello'){rate=m.audio_params.sample_rate;state('已连接 · 语音就绪',true);resolve()}
+      if(m.type==='stt' && !log.lastChild?.classList.contains('me'))say(m.text,true)
+      if(m.type==='tts' && m.state==='sentence_start'){
+        face('说话',0);answer ||= say('');answer.textContent+=m.text+' ';log.scrollTop=log.scrollHeight
+      }
+      if(m.type==='tts' && m.state==='stop'){
+        setTimeout(()=>{if(id===epoch){lock(false);face('');answer=null}}, Math.max(0,(end-(audio?.currentTime||0))*1000))
+      }
+    }
+  })
+}
+async function begin(){
+  lock(true)
+  audio ||= new AudioContext()
+  await audio.resume()
+  await connect()
+  answer=null
+}
+function failed(err){lock(false);face('');say('暂时没连上，请检查麦克风权限或本机连接。');console.warn(err)}
+form.onsubmit=async e=>{
+  e.preventDefault()
+  const text=input.value.trim()
+  if(!text||busy)return
+  try{await begin();socket.send(JSON.stringify({type:'listen',state:'detect',text}));say(text,true);input.value='';face('等',0)}
+  catch(err){failed(err)}
+}
+function stopMic(send=true){
+  if(!recorder)return
+  clearTimeout(timer)
+  recorder.stream.getTracks().forEach(t=>t.stop())
+  recorder.node.disconnect();recorder.ctx.close();recorder=null
+  mic.textContent='点击说话';mic.className=''
+  if(send && socket?.readyState===1){
+    socket.send(JSON.stringify({type:'listen',state:'stop'}))
+    mic.disabled=true;face('等',0)
+  }
+}
+mic.onclick=async()=>{
+  if(recorder)return stopMic()
+  if(busy)return
+  let stream
+  try{
+    await begin()
+    stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true}})
+    const ctx=new AudioContext({sampleRate:16000})
+    const node=ctx.createScriptProcessor(1024,1,1)
+    recorder={stream,ctx,node}
+    socket.send(JSON.stringify({type:'listen',state:'start',mode:'manual'}))
+    node.onaudioprocess=e=>{
+      if(recorder && socket.readyState===1)socket.send(Int16Array.from(e.inputBuffer.getChannelData(0),x=>Math.max(-1,Math.min(1,x))*32767))
+    }
+    ctx.createMediaStreamSource(stream).connect(node);node.connect(ctx.destination)
+    mic.textContent='结束说话';mic.disabled=false;mic.className='live';face('听',0)
+    timer=setTimeout(stopMic,20000)
+  }catch(err){stream?.getTracks().forEach(t=>t.stop());stopMic(false);failed(err)}
+}
+function reset(){
+  ++epoch;stopMic(false);socket?.close();socket=null;audio?.close();audio=null;end=0
+  log.replaceChildren();say('你好呀，我是奶糖熊。今天想聊点什么？');face('')
+  lock(true);connect().catch(()=>state('服务暂时不可用')).finally(()=>lock(false))
+}
+$('#reset').onclick=reset
+reset()
+</script>
+</html>

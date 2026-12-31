@@ -1,0 +1,19 @@
+{
+  "name": "honeybear-ai",
+  "version": "1.0.0",
+  "description": "HoneyBear AI 奶糖熊私有语音桥",
+  "private": true,
+  "main": "bridge.mjs",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node bridge.mjs",
+    "test": "node tests/chat.mjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

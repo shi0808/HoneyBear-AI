@@ -1,0 +1,80 @@
+diff --git a/main/CMakeLists.txt b/main/CMakeLists.txt
+index 6a032cd..b5efde5 100644
+--- a/main/CMakeLists.txt
++++ b/main/CMakeLists.txt
+@@ -1160,6 +1160,10 @@ if(NOT LANG_DIR STREQUAL "en-US")
+ endif()
+ 
+ file(GLOB COMMON_SOUNDS ${CMAKE_CURRENT_SOURCE_DIR}/assets/common/*.ogg)
++if(CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_83 AND BOARD_NAME STREQUAL "honeybear-1.83")
++    list(APPEND COMMON_SOUNDS ${CMAKE_CURRENT_SOURCE_DIR}/boards/${BOARD_DIR}/honeybear_dizzy.ogg)
++    add_compile_definitions(HONEYBEAR_PET=1)
++endif()
+ 
+ # If target chip is ESP32, exclude specific files to avoid build errors
+ if(CONFIG_IDF_TARGET_ESP32)
+diff --git a/main/boards/waveshare/esp32-s3-touch-lcd-1.83/esp32-s3-touch-lcd-1.83.cc b/main/boards/waveshare/esp32-s3-touch-lcd-1.83/esp32-s3-touch-lcd-1.83.cc
+index 0c88e2d..f0463f6 100644
+--- a/main/boards/waveshare/esp32-s3-touch-lcd-1.83/esp32-s3-touch-lcd-1.83.cc
++++ b/main/boards/waveshare/esp32-s3-touch-lcd-1.83/esp32-s3-touch-lcd-1.83.cc
+@@ -19,6 +19,9 @@
+ #include <esp_lcd_touch_cst816s.h>
+ #include <esp_lvgl_port.h>
+ #include <lvgl.h>
++#ifdef HONEYBEAR_PET
++#include "bear_display.h"
++#endif
+ 
+ #define TAG "WaveshareEsp32s3TouchLCD1inch83"
+ 
+@@ -69,7 +72,12 @@ private:
+             GetBacklight()->RestoreBrightness(); });
+         power_save_timer_->OnShutdownRequest([this](){ 
+             pmic_->PowerOff(); });
++#ifdef HONEYBEAR_PET
++        // The face handles dimming on USB. Only arm automatic shutdown on battery.
++        power_save_timer_->SetEnabled(false);
++#else
+         power_save_timer_->SetEnabled(true);
++#endif
+     }
+ 
+     void InitializeCodecI2c() {
+@@ -150,8 +158,16 @@ private:
+         esp_lcd_panel_invert_color(panel, true);
+         // esp_lcd_panel_mirror(panel, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y);
+         esp_lcd_panel_disp_on_off(panel, true);
++#ifdef HONEYBEAR_PET
++        auto* bear = new honey::BearDisplay(panel_io, panel, DISPLAY_WIDTH, DISPLAY_HEIGHT,
++                                            DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X,
++                                            DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
++        display_ = bear;
++        bear->attach(i2c_bus_, power_save_timer_);
++#else
+         display_ = new SpiLcdDisplay(panel_io, panel,
+                                     DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
++#endif
+     }
+ 
+     void InitializeTouch() {
+diff --git a/scripts/build.py b/scripts/build.py
+index 90d8e38..4fd1f3a 100755
+--- a/scripts/build.py
++++ b/scripts/build.py
+@@ -349,6 +349,16 @@ def _wake_word_sdkconfig_options(
+         "CONFIG_USE_CUSTOM_WAKE_WORD=n",
+     ]
+ 
++    if normalized == "honeybear" and target == "esp32s3":
++        options[-1] = "CONFIG_USE_CUSTOM_WAKE_WORD=y"
++        options.extend([
++            "CONFIG_SR_MN_CN_MULTINET6_QUANT=y",
++            'CONFIG_CUSTOM_WAKE_WORD="ni hao nai tang"',
++            'CONFIG_CUSTOM_WAKE_WORD_DISPLAY="你好奶糖"',
++            "CONFIG_CUSTOM_WAKE_WORD_THRESHOLD=25",
++        ])
++        return normalized, options, ["CONFIG_USE_CUSTOM_WAKE_WORD", "CONFIG_SR_MN_CN_MULTINET6_QUANT"]
++
+     if normalized == "disabled":
+         options.append("CONFIG_WAKE_WORD_DISABLED=y")
+         return normalized, options, ["CONFIG_WAKE_WORD_DISABLED"]

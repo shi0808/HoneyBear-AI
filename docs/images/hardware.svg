@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif" fill="#463528">
+<rect width="1120" height="400" rx="25" fill="#fff7e9"/>
+<text x="36" y="46" font-size="25" font-weight="bold">安装方向</text><text x="1080" y="45" text-anchor="end" font-size="17" fill="#85654a">ESP32-S3-Touch-LCD-1.83　/　示意图，非等比例</text>
+<g transform="translate(32 0)"><rect x="0" y="73" width="336" height="300" rx="20" fill="#fff"/>
+<g transform="translate(168 182)"><rect x="-73" y="-90" width="146" height="180" rx="28" fill="#312e2c"/><rect x="-64" y="-79" width="128" height="154" rx="22" fill="#161d29"/><path stroke="#ffa944" d="M-70 -50v27m0 43v17" stroke-width="7" stroke-linecap="round"/><path d="M0 42V-41m-19 19L0-42l19 20" fill="none" stroke="#fff1d5" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/></g>
+<text x="168" y="308" text-anchor="middle" font-size="22" font-weight="700">01　裸机先测试</text>
+<text x="168" y="343" text-anchor="middle" font-size="17" fill="#846b58">240 × 284 px · 固件默认竖屏</text></g>
+<g transform="translate(392 0)"><rect x="0" y="73" width="336" height="300" rx="20" fill="#fff"/>
+<g transform="translate(168 182)"><rect x="-96" y="-76" width="192" height="152" rx="26" fill="#332e2b"/><rect x="-84" y="-64" width="168" height="128" rx="21" fill="#171f2d"/><path d="M-64 76h24m78 0h22" stroke="#ffab40" stroke-width="9" stroke-linecap="round"/><rect x="-16" y="70" width="32" height="13" rx="6" stroke="#777" fill="#111"/><path d="M-39 0H41M20 -20L41 0 20 20" stroke="#ffca71" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="168" y="308" text-anchor="middle" font-size="22" font-weight="700">02　横放检查开窗</text>
+<text x="168" y="343" text-anchor="middle" font-size="17" fill="#846b58">黑壳外形约 44.2 × 37.2 mm</text></g>
+<g transform="translate(752 0)"><rect x="0" y="73" width="336" height="300" rx="20" fill="#fff"/>
+<g transform="translate(168 182)"><rect x="-115" y="-93" width="230" height="186" rx="28" fill="#ecc695"/><rect x="-86" y="-71" width="172" height="142" rx="25" fill="#292e37"/><g fill="#fff7e9"><ellipse cx="-38" cy="-7" rx="10" ry="17"/><ellipse cx="38" cy="-7" rx="10" ry="17"/></g><path d="M-15 9q6 14 15 0q8 14 15 0" stroke="#fff7e9" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M0 83v25" stroke="#715242" stroke-width="12"/><rect x="-15" y="76" width="30" height="24" rx="5" fill="#b78a60"/></g>
+<text x="168" y="308" text-anchor="middle" font-size="22" font-weight="700">03　先打印 00 试片</text>
+<text x="168" y="343" text-anchor="middle" font-size="17" fill="#846b58">USB-C 和两个按键均朝下</text></g>
+</svg>
