@@ -6,7 +6,7 @@
 
 <img src="enclosure/CAD-preview.png" width="400" alt="奶糖熊 EC1 外壳的 CAD 装配渲染，米白熊身、爱心和黑色屏幕">
 
-**[复制为自己的项目](https://github.com/shi0808/HoneyBear-AI/generate)**　·　[部署服务器](#server)　·　[网页试聊](#web)　·　[硬件与烧录](#board)　·　[3D 打印](#print)
+**[复制为自己的项目](https://github.com/shi0808/HoneyBear-AI/generate)**　·　[部署服务器](#server)　·　[网页试聊](#web)　·　[硬件与烧录](#board)　·　[3D 打印](#print)　·　[下载外壳 ZIP](https://github.com/shi0808/HoneyBear-AI/releases/download/ec1-v1/HoneyBear-EC1-v1-print.zip)
 
 </div>
 
@@ -184,9 +184,11 @@ esptool --chip esp32s3 --port $Port write-flash 0x0 $Bin
 <a id="print"></a>
 ## 4 · EC1 外壳与 3D 打印
 
+**[下载 EC1 v1 打印包，约 5.4 MiB](https://github.com/shi0808/HoneyBear-AI/releases/download/ec1-v1/HoneyBear-EC1-v1-print.zip)**　·　[版本说明与校验值](https://github.com/shi0808/HoneyBear-AI/releases/tag/ec1-v1)
+
 ![按 STL 的打印方向渲染，从左至右为试装片、前壳、后盖和身体](docs/images/parts.png)
 
-上图直接由四个 STL 生成，按各自大小单独缩放展示。**只先打印最左边的试装片。** 文件用毫米，切片比例设为 100%。试片检验开窗和边缘，不能判断厚度、插头弯折、声孔或按键间隙。
+上图直接由四个 STL 生成，按各自大小单独缩放展示。**第一次只打印最左边的试装片。** 文件用毫米，切片比例设为 100%。试片检验开窗和边缘，不能判断厚度、插头弯折、声孔或按键间隙。
 
 | 从左到右 | 打印尺寸约值，毫米 | 放置方式 | 可编辑模型 |
 | --- | --- | --- | --- |
